@@ -1,0 +1,115 @@
+{
+  "platform": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+  "benchmarks": [
+    {
+      "name": "zenith_us_pico_128_live_k2",
+      "params": 32510,
+      "input_shape": [
+        1,
+        4,
+        128,
+        128
+      ],
+      "loops": 2,
+      "fp32_kb": 362.37,
+      "fp32_gz_kb": 132.92,
+      "int8_kb": 454.59,
+      "int8_gz_kb": 71.94,
+      "fp32_ms": 23.84,
+      "fp32_fps": 41.94,
+      "int8_ms": 28.24,
+      "int8_fps": 35.42,
+      "fp32_max_abs_err": 5.21540641784668e-07,
+      "int8_max_abs_err": 0.02524423599243164,
+      "int8_mean_abs_err_db": 0.10223499685525894
+    },
+    {
+      "name": "zenith_us_pico_256_live_k2",
+      "params": 32510,
+      "input_shape": [
+        1,
+        4,
+        256,
+        256
+      ],
+      "loops": 2,
+      "fp32_kb": 362.37,
+      "fp32_gz_kb": 132.85,
+      "int8_kb": 454.59,
+      "int8_gz_kb": 71.93,
+      "fp32_ms": 88.93,
+      "fp32_fps": 11.24,
+      "int8_ms": 119.59,
+      "int8_fps": 8.36,
+      "fp32_max_abs_err": 5.960464477539062e-07,
+      "int8_max_abs_err": 0.02289644256234169,
+      "int8_mean_abs_err_db": 0.09493239223957062
+    },
+    {
+      "name": "zenith_us_nano_256_live_k2",
+      "params": 73588,
+      "input_shape": [
+        1,
+        4,
+        256,
+        256
+      ],
+      "loops": 2,
+      "fp32_kb": 518.53,
+      "fp32_gz_kb": 274.47,
+      "int8_kb": 494.87,
+      "int8_gz_kb": 111.89,
+      "fp32_ms": 166.65,
+      "fp32_fps": 6.0,
+      "int8_ms": 181.4,
+      "int8_fps": 5.51,
+      "fp32_max_abs_err": 5.513429641723633e-07,
+      "int8_max_abs_err": 0.02120828628540039,
+      "int8_mean_abs_err_db": 0.07294031977653503
+    },
+    {
+      "name": "zenith_us_nano_256_freeze_k5",
+      "params": 73588,
+      "input_shape": [
+        1,
+        4,
+        256,
+        256
+      ],
+      "loops": 5,
+      "fp32_kb": 742.04,
+      "fp32_gz_kb": 294.68,
+      "int8_kb": 886.04,
+      "int8_gz_kb": 145.89,
+      "fp32_ms": 215.85,
+      "fp32_fps": 4.63,
+      "int8_ms": 192.36,
+      "int8_fps": 5.2,
+      "fp32_max_abs_err": 1.0132789611816406e-06,
+      "int8_max_abs_err": 0.028054773807525635,
+      "int8_mean_abs_err_db": 0.13029979169368744
+    },
+    {
+      "name": "zenith_us_frontier_256_live_k2",
+      "params": 211868,
+      "input_shape": [
+        1,
+        4,
+        256,
+        256
+      ],
+      "loops": 2,
+      "fp32_kb": 1049.09,
+      "fp32_gz_kb": 760.36,
+      "int8_kb": 629.79,
+      "int8_gz_kb": 245.51,
+      "fp32_ms": 461.97,
+      "fp32_fps": 2.16,
+      "int8_ms": 511.41,
+      "int8_fps": 1.96,
+      "fp32_max_abs_err": 1.1026859283447266e-06,
+      "int8_max_abs_err": 0.02268010377883911,
+      "int8_mean_abs_err_db": 0.08884226530790329
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "zenith_us_frontier_256_live_k2",
+  "params": 211868,
+  "input_shape": [
+    1,
+    4,
+    256,
+    256
+  ],
+  "loops": 2,
+  "fp32_kb": 1049.09,
+  "fp32_gz_kb": 760.36,
+  "int8_kb": 629.79,
+  "int8_gz_kb": 245.51,
+  "fp32_ms": 461.97,
+  "fp32_fps": 2.16,
+  "int8_ms": 511.41,
+  "int8_fps": 1.96,
+  "fp32_max_abs_err": 1.1026859283447266e-06,
+  "int8_max_abs_err": 0.02268010377883911,
+  "int8_mean_abs_err_db": 0.08884226530790329
+}

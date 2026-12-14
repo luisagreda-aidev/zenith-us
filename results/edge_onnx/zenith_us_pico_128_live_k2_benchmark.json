@@ -1,0 +1,22 @@
+{
+  "name": "zenith_us_pico_128_live_k2",
+  "params": 32510,
+  "input_shape": [
+    1,
+    4,
+    128,
+    128
+  ],
+  "loops": 2,
+  "fp32_kb": 362.37,
+  "fp32_gz_kb": 132.92,
+  "int8_kb": 454.59,
+  "int8_gz_kb": 71.94,
+  "fp32_ms": 23.84,
+  "fp32_fps": 41.94,
+  "int8_ms": 28.24,
+  "int8_fps": 35.42,
+  "fp32_max_abs_err": 5.21540641784668e-07,
+  "int8_max_abs_err": 0.02524423599243164,
+  "int8_mean_abs_err_db": 0.10223499685525894
+}

@@ -1,0 +1,22 @@
+{
+  "name": "zenith_us_nano_256_freeze_k5",
+  "params": 73588,
+  "input_shape": [
+    1,
+    4,
+    256,
+    256
+  ],
+  "loops": 5,
+  "fp32_kb": 742.04,
+  "fp32_gz_kb": 294.68,
+  "int8_kb": 886.04,
+  "int8_gz_kb": 145.89,
+  "fp32_ms": 215.85,
+  "fp32_fps": 4.63,
+  "int8_ms": 192.36,
+  "int8_fps": 5.2,
+  "fp32_max_abs_err": 1.0132789611816406e-06,
+  "int8_max_abs_err": 0.028054773807525635,
+  "int8_mean_abs_err_db": 0.13029979169368744
+}

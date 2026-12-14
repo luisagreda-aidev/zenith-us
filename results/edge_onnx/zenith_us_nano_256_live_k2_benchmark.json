@@ -1,0 +1,22 @@
+{
+  "name": "zenith_us_nano_256_live_k2",
+  "params": 73588,
+  "input_shape": [
+    1,
+    4,
+    256,
+    256
+  ],
+  "loops": 2,
+  "fp32_kb": 518.53,
+  "fp32_gz_kb": 274.47,
+  "int8_kb": 494.87,
+  "int8_gz_kb": 111.89,
+  "fp32_ms": 166.65,
+  "fp32_fps": 6.0,
+  "int8_ms": 181.4,
+  "int8_fps": 5.51,
+  "fp32_max_abs_err": 5.513429641723633e-07,
+  "int8_max_abs_err": 0.02120828628540039,
+  "int8_mean_abs_err_db": 0.07294031977653503
+}

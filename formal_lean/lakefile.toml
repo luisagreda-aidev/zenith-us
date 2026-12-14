@@ -1,0 +1,6 @@
+name = "zenith_us_math"
+version = "0.1.0"
+defaultTargets = ["ZenithUSMath"]
+
+[[lean_lib]]
+name = "ZenithUSMath"
