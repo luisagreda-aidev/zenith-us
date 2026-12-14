@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 from pathlib import Path
 
@@ -98,7 +99,7 @@ def save_visual_comparison(
     device: torch.device,
 ) -> None:
     """Render side-by-side 1-PW DAS vs Zenith-US (Live K=2 & Freeze K=5) vs 75-PW GT on PICMUS."""
-    model.eval()
+    model = model.to(device).eval()
     target_groups = ["picmus_sim_con", "picmus_exp_con", "picmus_invivo_carotid_cross", "picmus_invivo_carotid_long"]
     recs = [r for r in index_records if r["split"] == "sealed_test" and r["tag"] == "1tx" and r["group"] in target_groups]
     if not recs:
@@ -210,8 +211,8 @@ def main() -> None:
                 if model_name.startswith("zenith_us_") and best_zenith_model is None:
                     ckpt = Path(rep["checkpoint"])
                     if ckpt.exists():
-                        model.load_state_dict(torch.load(ckpt, map_location=dev, weights_only=True))
-                        best_zenith_model = model.to(dev)
+                        model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True))
+                        best_zenith_model = model.cpu()
                 continue
 
             print(f"\n--- Training {model_name} ({count_parameters(model):,} params) | seed={seed} | repeats={repeats} ---")
@@ -225,7 +226,12 @@ def main() -> None:
             rep = train_model(model, model_name, index_records, tcfg, run_dir, device=dev)
             all_reports["runs"][f"{model_name}_s{seed}"] = rep
             if model_name.startswith("zenith_us_") and best_zenith_model is None:
-                best_zenith_model = model
+                best_zenith_model = model.cpu()
+            else:
+                del model
+            gc.collect()
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
 
     if best_zenith_model is not None:
         save_visual_comparison(

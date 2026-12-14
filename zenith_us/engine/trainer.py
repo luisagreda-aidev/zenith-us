@@ -307,4 +307,10 @@ def train_model(
     }
     report_path = out_dir / f"{name}_seed{cfg.seed}_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    # Release GPU memory cleanly before the next model in a multi-model suite
+    model.cpu()
+    del ema_model, optimizer, scheduler, scaler, train_loader, train_ds
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
     return report
