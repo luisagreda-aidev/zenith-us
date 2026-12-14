@@ -202,7 +202,9 @@ def train_model(
         batch_size=min(cfg.batch_size, len(train_ds)),
         shuffle=True,
         drop_last=False,
-        num_workers=0,
+        num_workers=2 if dev.type == "cuda" else 0,
+        pin_memory=(dev.type == "cuda"),
+        persistent_workers=(dev.type == "cuda"),
     )
 
     model = model.to(dev)

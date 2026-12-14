@@ -93,18 +93,28 @@ def build_cached_pairs(
         raise FileNotFoundError(f"Missing {manifest_path}. Run scripts/download_datasets.py first.")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
-    # Assign strict subject/scan-level train vs val splits on `train_val` assets (zero leakage!)
+    # Assign strict subject-disjoint train vs val splits on `train_val` assets (zero leakage!)
     train_val_recs = [r for r in manifest if r["split_role"] == "train_val"]
-    # Hold out the last train_val subject/acquisition for strictly unseen validation
-    val_groups = set()
+    val_groups: set[str] = set()
     if len(train_val_recs) >= 3:
-        # Hold out Subject_03 (or last Siemens subject) + last Oslo capture if available
+        # Group Siemens captures by volunteer Subject ID (e.g. `siemens_subject_07` or `siemens_invivo_s03`)
         siemens_tv = [r["group"] for r in train_val_recs if "siemens" in r["group"]]
-        if len(siemens_tv) >= 3:
-            val_groups.add(siemens_tv[-1])
+        if siemens_tv:
+            subject_ids = sorted(
+                {"_".join(g.split("_")[:3]) if "subject_" in g else g for g in siemens_tv}
+            )
+            if len(subject_ids) >= 3:
+                held_out_subj = subject_ids[-1]
+                for g in siemens_tv:
+                    sid = "_".join(g.split("_")[:3]) if "subject_" in g else g
+                    if sid == held_out_subj:
+                        val_groups.add(g)
         oslo_tv = [r["group"] for r in train_val_recs if "oslo" in r["group"]]
         if len(oslo_tv) >= 2:
             val_groups.add(oslo_tv[-1])
+        nv_tv = [r["group"] for r in train_val_recs if "nvr2i" in r["group"]]
+        if len(nv_tv) >= 4:
+            val_groups.add(nv_tv[-1])
     elif len(train_val_recs) == 2:
         val_groups.add(train_val_recs[-1]["group"])
 

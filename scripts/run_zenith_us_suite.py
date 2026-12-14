@@ -145,11 +145,13 @@ def main() -> None:
     parser.add_argument("--grid", type=int, default=256)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=6)
+    parser.add_argument("--train-repeats", type=int, default=None, help="Override dataset repeats per epoch.")
     parser.add_argument("--seeds", type=int, nargs="+", default=[42])
     parser.add_argument("--max-siemens", type=int, default=40)
     parser.add_argument("--max-nvr2i", type=int, default=12)
     parser.add_argument("--skip-download", action="store_true")
     parser.add_argument("--skip-onnx", action="store_true")
+    parser.add_argument("--no-resume", action="store_true", help="Retrain even if a report already exists.")
     args = parser.parse_args()
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -195,18 +197,32 @@ def main() -> None:
 
     all_reports: dict[str, object] = {"classical_baselines": classical, "runs": {}}
     best_zenith_model: ZenithUSNet | None = None
+    repeats = args.train_repeats if args.train_repeats is not None else (4 if args.mode == "local" else 2)
 
     for seed in args.seeds:
         for model_name, model in _build_models():
-            print(f"\n--- Training {model_name} ({count_parameters(model):,} params) | seed={seed} ---")
+            run_dir = args.out_dir / "runs"
+            existing_report = run_dir / f"{model_name}_seed{seed}_report.json"
+            if existing_report.exists() and not args.no_resume:
+                print(f"\n--- [RESUME] Skipping {model_name} | seed={seed} (found {existing_report.name}) ---")
+                rep = json.loads(existing_report.read_text(encoding="utf-8"))
+                all_reports["runs"][f"{model_name}_s{seed}"] = rep
+                if model_name.startswith("zenith_us_") and best_zenith_model is None:
+                    ckpt = Path(rep["checkpoint"])
+                    if ckpt.exists():
+                        model.load_state_dict(torch.load(ckpt, map_location=dev, weights_only=True))
+                        best_zenith_model = model.to(dev)
+                continue
+
+            print(f"\n--- Training {model_name} ({count_parameters(model):,} params) | seed={seed} | repeats={repeats} ---")
             tcfg = TrainConfig(
                 epochs=args.epochs,
                 batch_size=args.batch_size,
                 crop_size=min(128, args.grid),
-                train_repeats=4 if args.mode == "local" else 8,
+                train_repeats=repeats,
                 seed=seed,
             )
-            rep = train_model(model, model_name, index_records, tcfg, args.out_dir / "runs", device=dev)
+            rep = train_model(model, model_name, index_records, tcfg, run_dir, device=dev)
             all_reports["runs"][f"{model_name}_s{seed}"] = rep
             if model_name.startswith("zenith_us_") and best_zenith_model is None:
                 best_zenith_model = model
